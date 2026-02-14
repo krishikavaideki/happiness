@@ -194,7 +194,7 @@ const songLines = [
   "தாயாக மாறிடுவேன் 🤱"
 ];
 
-// 7 photos
+// 7 photos (same folder as index.html)
 const photos = ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg","photo7.jpg"];
 
 // Preload images
@@ -207,19 +207,25 @@ yesBtn.addEventListener("click", () => {
   songAudio.play();
   slideshowContainer.style.display = "block";
 
-  let i = 0; // start from first line
+  let i = 0;
+
+  // Show first image immediately
+  slideshow.src = photos[0];
+  slideshow.style.opacity = 1;
 
   function showNextLine() {
     if(i < songLines.length){
       loveMessage.innerHTML += songLines[i]+"<br>";
 
-      // Show corresponding photo from first line
+      // Show corresponding photo (skip first)
       let photoIndex = i < photos.length ? i : photos.length-1;
-      slideshow.style.opacity = 0;
-      setTimeout(() => {
-        slideshow.src = photos[photoIndex];
-        slideshow.style.opacity = 1;
-      }, 100);
+      if(i !== 0){
+        slideshow.style.opacity = 0;
+        setTimeout(() => {
+          slideshow.src = photos[photoIndex];
+          slideshow.style.opacity = 1;
+        }, 100);
+      }
 
       i++;
       setTimeout(showNextLine, 1500);
